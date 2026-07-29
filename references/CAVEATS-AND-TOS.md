@@ -9,7 +9,7 @@ Know these before betting a production path on it.
 |---------|--------|
 | Shelling out to the `claude` CLI / Agent SDK under your subscription | The **licensed surface**. This is what the CLI is for |
 | Extracting the OAuth token and calling the HTTP API with it | **Off the licensed surface.** Never do this — not "risky", *never* |
-| Moderate backend automation on the account you also use interactively | Grey-but-tolerated in practice; keep volumes sane |
+| Moderate backend automation on the account you also use interactively | Supported surface, but subscription plans are sized for interactive use — keep volumes proportionate |
 | A fleet of always-on agents from datacenter IPs on your **primary** account | Trips abuse detection. Proven foot-gun in fleet deployments |
 
 Rules of engagement:
@@ -20,9 +20,11 @@ Rules of engagement:
    and *especially* anything running from cloud/datacenter IPs across many
    parallel agents — gets its own subscription account in its own profile
    dir, never your primary. Your interactive account is not fleet fuel.
-3. **Volume honesty.** If the workload only makes sense because it's
-   free-riding limits meant for a human, it belongs on the metered API.
-   The shadow-cost log (TRANSPORT-SPEC.md) tells you the real number to pay.
+3. **Volume honesty.** Subscription limits are sized for a person, not a
+   service. If a workload only pencils out against those limits, it belongs
+   on the metered API — that is what metering is for. The shadow-cost log
+   (TRANSPORT-SPEC.md) reports what the same work would cost metered, so the
+   decision is made against a real number rather than a hunch.
 
 ## Rate-Limit Behavior Under Load
 

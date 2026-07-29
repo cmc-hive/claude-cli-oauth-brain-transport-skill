@@ -1,13 +1,20 @@
 # claude-cli-oauth-brain-transport
 
-![Metered spend going into the recycling bin while the request routes through the subscription window instead](assets/claude-cli-oauth-brain-transport-hero.png)
+![A request routing through the Claude CLI rather than the metered HTTP API](assets/claude-cli-oauth-brain-transport-hero.png)
 
-**Subscription-billed Claude inference for backend services.** A Claude Code
-skill that teaches the `claude -p` "brain transport" pattern: shell out to
-the CLI in print mode, strip every API-key env var from the child, point
-`CLAUDE_CONFIG_DIR` at a per-service account profile — and your pipeline's
-analysis and extraction calls bill against a Claude.ai subscription at ~$0
-marginal instead of metered API credits.
+**A reference implementation of the `claude -p` "brain transport" pattern.**
+A Claude Code skill for people running local agent swarms who want their
+orchestration code to treat the CLI as a first-class inference path: shell out
+in print mode, strip every API-key env var from the child so billing is
+unambiguous, and point `CLAUDE_CONFIG_DIR` at a per-service profile so usage is
+attributable per service instead of pooled into one anonymous total.
+
+Written for **swarm training and orchestration** — the local, development-time
+inference a subscriber is already doing interactively — and as a teaching
+artifact for how the OAuth CLI surface actually differs from the metered API in
+latency, failure modes, and structured-output behaviour. It ships a shadow-cost
+log specifically so you can see what the same work would cost metered, and move
+it there when that is where it belongs.
 
 > **Spawn the CLI; never lift its token.** The CLI/Agent SDK is the licensed
 > surface for subscription use. The OAuth token never rides raw HTTP.
@@ -16,7 +23,7 @@ marginal instead of metered API credits.
 
 | You get | How |
 |---------|-----|
-| ~$0-marginal batch inference | `claude -p --output-format json` under subscription auth |
+| Subscription-billed batch inference | `claude -p --output-format json` under OAuth CLI auth, no API key in play |
 | Guaranteed OAuth billing | The three key vars (`ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, `CLAUDE_API_KEY`) stripped at every spawn |
 | Per-service account isolation | `CLAUDE_CONFIG_DIR` → an isolated (CAAM-style) profile dir |
 | Reliable structured JSON from print mode | Schema-in-prompt directive + fence-strip + parse-gate + retry (because `--json-schema` doesn't reliably constrain print mode) |
@@ -44,7 +51,7 @@ marginal instead of metered API credits.
 ## Install
 
 ```bash
-git clone https://github.com/justakeyboardbetweenus/claude-cli-oauth-brain-transport-skill \
+git clone https://github.com/cmc-veup/claude-cli-oauth-brain-transport-skill \
   ~/.claude/skills/claude-cli-oauth-brain-transport
 cd ~/.claude/skills/claude-cli-oauth-brain-transport
 cp config.env.example config.env    # edit: profile, model, timeout
@@ -86,9 +93,10 @@ published or supported API. Nothing here is an official integration surface:
   of it as a contract, and a CLI upgrade can change any of it without notice.
   That is exactly why the skill ships a self-test and a `doctor.sh` — re-run
   them after every CLI upgrade.
-- The `~$0 marginal` claim is about **your** billing, not about the calls
-  being free. Subscription plans carry usage limits; heavy backend load will
-  hit them. See [CAVEATS-AND-TOS.md](references/CAVEATS-AND-TOS.md).
+- "Subscription-billed" describes **which meter moves**, not that the calls
+  are free. Subscription plans carry usage limits sized for a person, and
+  sustained backend load will hit them. See
+  [CAVEATS-AND-TOS.md](references/CAVEATS-AND-TOS.md).
 - Read your plan's terms and decide for yourself whether your workload
   belongs on the subscription or on the metered API. The skill takes one
   hard position and only one: **spawn the CLI, never extract its OAuth
