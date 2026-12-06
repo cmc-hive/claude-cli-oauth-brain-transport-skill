@@ -51,7 +51,7 @@ it there when that is where it belongs.
 ## Install
 
 ```bash
-git clone https://github.com/justakeyboardbetweenus/claude-cli-oauth-brain-transport-skill \
+git clone https://github.com/cmc-hive/claude-cli-oauth-brain-transport-skill \
   ~/.claude/skills/claude-cli-oauth-brain-transport
 cd ~/.claude/skills/claude-cli-oauth-brain-transport
 cp config.env.example config.env    # edit: profile, model, timeout
